@@ -1,0 +1,37 @@
+
+<div style="max-width: 400px; margin: auto;">
+  <h2>💰 Set Monthly Income</h2>
+  <div class="container my-4">
+  <!--<h3 class="text-light mb-3" style="color: black;">Monthly Income</h3>-->
+  <h3 style="color: black;">Monthly Income</h3>
+  <!--<div class="input-group mb-3" style = "max-width: 300px;">
+    <span class="input-group-text bg-light">₹</span>-->
+    <div class="row g-2 align-items-center">
+    <div class="col-md-6">
+    <input type="number" class="form-control" [(ngModel)]="monthlyIncome" placeholder="Enter your income" />
+  </div>
+</div>
+  <button class="btn btn-secondary"(click)="saveIncome()">Save Income</button>
+
+  <hr />
+
+<div class="container my-4">
+  <h3 class="expense-heading">Add Expense</h3>
+  <form (ngSubmit)="addExpense()" class="row g-3">
+    <div class="col-md-5">
+      <input type="number" class="form-control" [(ngModel)]="amount" name="amount" placeholder="Amount" required />
+    </div>
+    <div class="col-md-5">
+      <input type="text" class="form-control" [(ngModel)]="category" name="category" placeholder="Category" required />
+    </div>
+    <div class="col-md-8">
+      <input type="text" class="form-control" [(ngModel)]="description" name="description" placeholder="Description (optional)" />
+    </div>
+    <div class="col-md-6">
+      <input type="date" class="form-control" [(ngModel)]="date" name="date" required />
+    </div>
+    <div class="col-12">
+      <button type="submit" class="btn btn-secondary"> Add Expense</button>
+    </div>
+  </form>
+</div>

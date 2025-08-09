@@ -1,0 +1,16 @@
+nav a {
+  text-decoration: none;
+  cursor: pointer;
+  color: white;
+  margin-right: 0 10px;
+}
+
+nav {
+  background-color:cadetblue;
+  padding: 10px;
+  text-align: center;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}

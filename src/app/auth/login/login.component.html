@@ -1,0 +1,51 @@
+<!-- <div class="container mt-5" style="max-width: 400px;">
+  <h3 class="text-center mb-4">Login</h3>
+  <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+    <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+      <input
+        type="email"
+        class="form-control"
+        id="email"
+        required
+        name="email"
+        [(ngModel)]="loginData.email"
+      />
+    </div>
+    <div class="mb-3">
+      <label for="password" class="form-label">Password</label>
+      <input
+        type="password"
+        class="form-control"
+        id="password"
+        required
+        name="password"
+        [(ngModel)]="loginData.password"
+      />
+    </div>
+    <button class="btn btn-primary w-100" type="submit">Login</button>
+  </form>
+</div> -->
+<form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+  <div>
+    <label for="email">Email:</label>
+    <input id="email" type="email" formControlName="email" />
+    <div *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+      Valid email is required.
+    </div>
+  </div>
+
+  <div>
+    <label for="password">Password:</label>
+    <input id="password" type="password" formControlName="password" />
+    <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+      Password is required.
+    </div>
+  </div>
+
+  <div *ngIf="errorMessage" style="color: red;">
+    {{ errorMessage }}
+  </div>
+
+  <button type="submit" [disabled]="loginForm.invalid">Login</button>
+</form>

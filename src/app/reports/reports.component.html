@@ -1,0 +1,16 @@
+
+<h2 class="text-center">Reports</h2>
+<!-- Pie Chart -->
+<canvas baseChart
+        [data]="pieChartData"
+        [options]="pieChartOptions"
+        [type]="pieChartType">
+</canvas>
+
+<!-- Line Chart -->
+<canvas baseChart
+        class="mt-4"
+        [data]="lineChartData"
+        [options]="lineChartOptions"
+        [type]="'line'">
+</canvas>

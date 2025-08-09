@@ -1,0 +1,54 @@
+<div class="container mt-4">
+<h2 class="mb-4" style="color: white">Expense List</h2>
+<ul class="list-group mb-3">
+  <li *ngFor="let expense of expenses" class="list-group-item">
+    <!-- View Mode -->
+    <div *ngIf="editingExpenseId !== expense._id" class="d-flex justify-content-between align-items-center">
+      <div>
+          ₹<strong>{{ expense.amount }}</strong> - {{ expense.category }} on {{ expense.date }}
+          <div *ngIf="expense.description" class="text-muted">Note: {{ expense.description }}</div>
+        </div>
+        <div>
+          <button class="btn btn-sm btn-warning me-2" (click)="startEdit(expense)">✏️ Edit</button>
+          <button class="btn btn-sm btn-danger" (click)="deleteExpense(expense._id!)">🗑️ Delete</button>
+        </div>
+      </div>
+
+      <!-- Edit Mode -->
+      <div *ngIf="editingExpenseId === expense._id">
+        <div class="row g-2">
+          <div class="col-sm-2">
+            <input type="number" class="form-control" [(ngModel)]="editAmount" placeholder="Amount" />
+          </div>
+          <div class="col-sm-3">
+            <input type="text" class="form-control" [(ngModel)]="editCategory" placeholder="Category" />
+          </div>
+          <div class="col-sm-3">
+            <input type="text" class="form-control" [(ngModel)]="editDescription" placeholder="Description" />
+          </div>
+          <div class="col-sm-2">
+            <input type="date" class="form-control" [(ngModel)]="editDate" />
+          </div>
+          <div class="col-sm-2 d-flex gap-1">
+            <button class="btn btn-success btn-sm" (click)="saveEdit()">✅ Save</button>
+            <button class="btn btn-secondary btn-sm" (click)="cancelEdit()">❌ Cancel</button>
+          </div>
+        </div>
+      </div>
+    </li>
+  </ul>
+
+  <!-- Fallback if no expenses -->
+  <ng-template #noData>
+    <p class="text-muted">No expenses added yet.</p>
+  </ng-template>
+
+  <hr />
+
+  <div class="card p-3 bg-light">
+    <h5 class="mb-2">Monthly Income: ₹{{ monthlyIncome }}</h5>
+    <h5 class="mb-2">Total Spent: ₹{{ getTotalSpent() }}</h5>
+    <h5 class="mb-3">Remaining Balance: ₹{{ getRemainingBalance() }}</h5>
+    <button class="btn btn-outline-secondary" (click)="resetAll()">Reset All</button>
+  </div>
+</div>
